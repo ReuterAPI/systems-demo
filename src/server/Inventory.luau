@@ -48,11 +48,7 @@ function Inventory:add(id: string, amount: number?)
 end
 
 function Inventory:snapshot(): { [string]: number }
-	local copy = {}
-	for id, count in pairs(self.items) do
-		copy[id] = count
-	end
-	return copy
+	return table.clone(self.items)
 end
 
 function Inventory:restore(data: { [string]: number }?)

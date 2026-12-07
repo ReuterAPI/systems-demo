@@ -52,12 +52,13 @@ getState.OnServerInvoke = function(player: Player)
 	if not state then
 		return false, "no_session"
 	end
-	return true, {
-		coins = state.coins,
-		owned = state.owned,
-		inventory = state.inventory:snapshot(),
-		daily = state.daily,
-	}
+	return true,
+		{
+			coins = state.coins,
+			owned = state.owned,
+			inventory = state.inventory:snapshot(),
+			daily = state.daily,
+		}
 end
 
 local buy = Remotes.func("rf_buy")
