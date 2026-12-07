@@ -48,11 +48,15 @@ end
 
 local getState = Remotes.func("rf_getState")
 getState.OnServerInvoke = function(player: Player)
-	return sessions[player] and {
-		coins = sessions[player].coins,
-		owned = sessions[player].owned,
-		inventory = sessions[player].inventory:snapshot(),
-		daily = sessions[player].daily,
+	local state = sessions[player]
+	if not state then
+		return false, "no_session"
+	end
+	return true, {
+		coins = state.coins,
+		owned = state.owned,
+		inventory = state.inventory:snapshot(),
+		daily = state.daily,
 	}
 end
 
