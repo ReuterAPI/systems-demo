@@ -1,5 +1,7 @@
 # systems-demo
 
+[![ci](https://github.com/ReuterAPI/systems-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/ReuterAPI/systems-demo/actions/workflows/ci.yml)
+
 Inventory, shop and daily rewards, with every decision made on the server and every
 remote rate limited. Small enough to read in one sitting, structured the way a live
 game is actually structured.
