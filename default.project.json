@@ -1,0 +1,43 @@
+{
+  "name": "systems-demo",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": { "$path": "src/shared" },
+      "Remotes": { "$className": "Folder" }
+    },
+
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Server": { "$path": "src/server" }
+    },
+
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Client": { "$path": "src/client" }
+      }
+    },
+
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": { "FilteringEnabled": true },
+      "Baseplate": {
+        "$className": "Part",
+        "$properties": { "Size": [400, 20, 400], "Position": [0, -10, 0], "Anchored": true }
+      },
+      "SpawnLocation": {
+        "$className": "SpawnLocation",
+        "$properties": { "Size": [12, 1, 12], "Position": [0, 1, 0], "Anchored": true }
+      }
+    },
+
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": { "ClockTime": 14, "Brightness": 2, "GlobalShadows": true }
+    }
+  }
+}
