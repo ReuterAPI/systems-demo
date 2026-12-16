@@ -49,7 +49,7 @@ rojo serve
 
 ```bash
 luau tests/run.luau
-# passed 21, failed 0
+# passed 23, failed 0
 ```
 
 Covered:
@@ -73,7 +73,7 @@ local today = math.floor(os.time() / 86400)
 
 ## Rate limiter
 
-Every remote calls `limiter:allow(player.UserId)` before doing work. A modified client can call a remote in a loop; without this the server does the work every time.
+Every remote calls `limiter:allow(player.UserId, action)` before doing work. A modified client can call a remote in a loop; without this the server does the work every time. The action is the bucket scope, so spamming buy does not burn the claim budget.
 
 ```luau
 local limiter = RateLimiter.new(10, 20)  -- 10/s sustained, 20 burst
@@ -82,9 +82,5 @@ local limiter = RateLimiter.new(10, 20)  -- 10/s sustained, 20 burst
 ## Not included
 
 Persistence. That's [datastore-kit](https://github.com/ReuterAPI/datastore-kit). This repo stops at "the number changed correctly in memory".
-
-## Known issue
-
-One `RateLimiter` is shared by every remote, so spamming `rf_buy` also burns the budget for the daily reward. Per-remote buckets would fix it.
 
 MIT.

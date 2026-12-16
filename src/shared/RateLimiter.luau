@@ -3,6 +3,9 @@
 --
 -- Every remote a client can call needs a ceiling. Without one, a single modified
 -- client can call the shop 500 times a second and the server does the work.
+--
+-- Buckets are keyed by user and an optional scope, so one spammed remote does not
+-- use up the budget of another.
 
 local RateLimiter = {}
 RateLimiter.__index = RateLimiter
@@ -13,16 +16,23 @@ function RateLimiter.new(perSecond: number, burst: number?)
 	local self = setmetatable({}, RateLimiter)
 	self.rate = perSecond
 	self.capacity = burst or perSecond
-	self.buckets = {} :: { [number]: Bucket }
+	self.buckets = {} :: { [number]: { [string]: Bucket } }
 	return self
 end
 
-function RateLimiter:allow(userId: number): boolean
+function RateLimiter:allow(userId: number, scope: string?): boolean
 	local now = os.clock()
-	local bucket = self.buckets[userId]
+	local byScope = self.buckets[userId]
+	if not byScope then
+		byScope = {}
+		self.buckets[userId] = byScope
+	end
+
+	local key = scope or ""
+	local bucket = byScope[key]
 	if not bucket then
 		bucket = { tokens = self.capacity, last = now }
-		self.buckets[userId] = bucket
+		byScope[key] = bucket
 	end
 
 	local elapsed = now - bucket.last

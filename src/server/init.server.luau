@@ -39,7 +39,7 @@ local limiter = RateLimiter.new(10, 20)
 local sessions: { [Player]: any } = {}
 
 local function guard(player: Player, action: string): boolean
-	if not limiter:allow(player.UserId) then
+	if not limiter:allow(player.UserId, action) then
 		warn(("[server] dropped %s from %s: rate limited"):format(action, player.Name))
 		return false
 	end
